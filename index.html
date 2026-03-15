@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EduSight AI | Precision Academic Analytics</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+html{
+scroll-behavior:smooth;
+}
+
+:root{
+--primary:#00f2ff;
+--accent:#7000ff;
+--bg:#050505;
+--card:rgba(255,255,255,0.03);
+--border:rgba(255,255,255,0.1);
+--text-main:#ffffff;
+--text-dim:#a1a1aa;
+}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+body{
+background:var(--bg);
+color:var(--text-main);
+font-family:'Inter',sans-serif;
+overflow-x:hidden;
+}
+
+h1,h2,h3,.logo{
+font-family:'Space Grotesk',sans-serif;
+}
+
+/* Cursor Glow */
+
+.cursor-glow{
+position:fixed;
+top:0;
+left:0;
+width:400px;
+height:400px;
+pointer-events:none;
+border-radius:50%;
+background:radial-gradient(circle,
+rgba(0,242,255,0.18),
+rgba(112,0,255,0.12),
+transparent 70%);
+filter:blur(60px);
+transform:translate(-50%,-50%);
+z-index:0;
+}
+
+/* Canvas */
+
+#bg-canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+opacity:0.4;
+}
+
+/* Navbar */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+position:sticky;
+top:0;
+z-index:1000;
+background:rgba(5,5,5,0.85);
+backdrop-filter:blur(14px);
+border-bottom:1px solid var(--border);
+}
+
+.logo{
+font-size:1.6rem;
+font-weight:700;
+letter-spacing:-1px;
+}
+
+.logo span{
+color:var(--primary);
+text-shadow:0 0 15px var(--primary);
+}
+
+.nav-links a{
+color:var(--text-dim);
+text-decoration:none;
+margin:0 15px;
+font-size:0.9rem;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:var(--primary);
+text-shadow:0 0 12px var(--primary);
+}
+
+/* Hero */
+
+.hero{
+height:90vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:0 10%;
+}
+
+.badge{
+background:rgba(0,242,255,0.1);
+border:1px solid var(--primary);
+color:var(--primary);
+padding:6px 16px;
+border-radius:20px;
+font-size:0.75rem;
+font-weight:bold;
+letter-spacing:1px;
+margin-bottom:20px;
+display:inline-block;
+}
+
+h1{
+font-size:clamp(2.5rem,6vw,5rem);
+line-height:1.1;
+margin-bottom:25px;
+}
+
+.txt-grad{
+background:linear-gradient(90deg,var(--primary),var(--accent));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero-sub{
+color:var(--text-dim);
+max-width:650px;
+margin:0 auto 40px;
+font-size:1.1rem;
+line-height:1.6;
+}
+
+/* Buttons */
+
+.btn{
+padding:14px 28px;
+border-radius:8px;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+border:none;
+text-decoration:none;
+display:inline-block;
+}
+
+.btn-primary{
+background:var(--primary);
+color:#000;
+box-shadow:0 0 20px rgba(0,242,255,0.3);
+}
+
+.btn-outline{
+background:transparent;
+color:#fff;
+border:1px solid var(--border);
+margin-left:15px;
+}
+
+.btn:hover{
+opacity:0.85;
+transform:scale(1.05);
+}
+
+/* Stats */
+
+.stats{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:60px;
+padding:60px 10%;
+background:rgba(112,0,255,0.03);
+border-top:1px solid var(--border);
+}
+
+.stat-box h2{
+font-size:3rem;
+color:var(--primary);
+}
+
+.stat-box p{
+font-size:0.8rem;
+color:var(--text-dim);
+text-transform:uppercase;
+letter-spacing:1px;
+}
+
+/* Features Section */
+
+.features-section{
+padding:120px 10%;
+text-align:center;
+}
+
+.section-title{
+font-size:2.5rem;
+margin-bottom:60px;
+}
+
+.section-title span{
+color:var(--primary);
+text-shadow:0 0 10px var(--primary);
+}
+
+.features-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:40px;
+}
+
+.feature-card{
+background:var(--card);
+border:1px solid var(--border);
+padding:40px;
+border-radius:24px;
+transition:0.4s;
+}
+
+.feature-card i{
+font-size:2rem;
+color:var(--primary);
+margin-bottom:20px;
+}
+
+.feature-card:hover{
+transform:translateY(-10px);
+border-color:var(--primary);
+box-shadow:0 0 25px rgba(0,242,255,0.4);
+}
+
+/* Community */
+
+.community{
+text-align:center;
+background:radial-gradient(circle at center,#110022 0%,#050505 100%);
+padding:100px 10%;
+border-radius:40px;
+margin:50px 10%;
+border:1px solid var(--accent);
+}
+
+/* Footer */
+
+footer{
+padding:80px 10% 40px;
+border-top:1px solid var(--border);
+background:#000;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:2fr 1fr 1fr;
+gap:40px;
+}
+
+.footer-bottom{
+margin-top:50px;
+padding-top:30px;
+border-top:1px solid var(--border);
+color:#444;
+font-size:0.8rem;
+display:flex;
+justify-content:space-between;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="cursor-glow"></div>
+<canvas id="bg-canvas"></canvas>
+
+<nav>
+
+<div class="logo">EDUSIGHT<span>.AI</span></div>
+
+<div class="nav-links">
+<a href="#features">Features</a>
+<a href="#community">Community</a>
+<a href="#contact">Contact</a>
+</div>
+
+<button class="btn btn-primary" style="padding:10px 20px;font-size:0.8rem;">
+GET STARTED
+</button>
+
+</nav>
+
+<header class="hero">
+
+<div>
+
+<span class="badge">ED-TECH ANALYTICS 2.0</span>
+
+<h1>
+Analyze <span class="txt-grad">Student Trajectory</span> with AI
+</h1>
+
+<p class="hero-sub">
+The first RAG-driven engine designed to detect AI-generated submissions
+and predict student success rates in real-time.
+</p>
+
+<a href="#features" class="btn btn-primary">How it works</a>
+<a href="#" class="btn btn-outline">Showcase</a>
+
+</div>
+
+</header>
+
+<section class="stats">
+
+<div class="stat-box">
+<h2>99.4%</h2>
+<p>Detection Confidence</p>
+</div>
+
+<div class="stat-box">
+<h2>15ms</h2>
+<p>Processing Latency</p>
+</div>
+
+<div class="stat-box">
+<h2>2.4k</h2>
+<p>Institutions Active</p>
+</div>
+
+</section>
+
+<section id="features" class="features-section">
+
+<h2 class="section-title">
+Platform <span>AI Features</span>
+</h2>
+
+<div class="features-grid">
+
+<div class="feature-card" onclick="openFeature('resume')">
+<i class="fas fa-brain"></i>
+<h3>AI Resume Analysis</h3>
+<p>
+Our AI analyzes candidate resumes using NLP and machine learning
+to match the best candidates.
+</p>
+</div>
+
+<div class="feature-card" onclick="openFeature('interview')">
+<i class="fas fa-robot"></i>
+<h3>AI Interview System</h3>
+<p>
+Automated AI interviews analyze candidate responses using advanced speech
+and emotion detection.
+</p>
+</div>
+
+<div class="feature-card" onclick="openFeature('ranking')">
+<i class="fas fa-user-check"></i>
+<h3>Candidate Ranking</h3>
+<p>
+The platform ranks applicants based on skills, experience,
+and behavioral performance.
+</p>
+</div>
+
+<div class="feature-card" onclick="openFeature('plagiarism')">
+<i class="fas fa-shield-halved"></i>
+<h3>Plagiarism Detection</h3>
+<p>
+Detect copied or AI-generated submissions to ensure authenticity.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="community" class="community">
+
+<h2 style="font-size:3rem;margin-bottom:20px;">
+Join the Ecosystem
+</h2>
+
+<p style="color:var(--text-dim);margin-bottom:40px;">
+Connect with thousands of academic researchers and tech-hiring leads.
+</p>
+
+<button class="btn btn-primary">ENTER DISCORD</button>
+
+</section>
+
+<footer id="contact">
+
+<div class="footer-grid">
+
+<div>
+<div class="logo" style="margin-bottom:20px;">EDUSIGHT<span>.AI</span></div>
+<p style="color:var(--text-dim);font-size:0.9rem;">
+Next-gen evaluation for the AI era.
+</p>
+</div>
+
+<div>
+<h4 style="margin-bottom:20px;color:var(--primary);">Legal</h4>
+<a href="#" style="display:block;color:var(--text-dim);text-decoration:none;font-size:0.8rem;">
+Privacy Policy
+</a>
+</div>
+
+<div>
+<h4 style="margin-bottom:20px;color:var(--primary);">Contact</h4>
+<p style="color:var(--text-dim);font-size:0.8rem;">
+support@edusight.ai
+</p>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+<p>&copy; 2026 EduSight Technologies</p>
+</div>
+
+</footer>
+
+<script>
+
+/* Cursor Glow */
+
+const glow=document.querySelector(".cursor-glow");
+
+document.addEventListener("mousemove",(e)=>{
+glow.style.left=e.clientX+"px";
+glow.style.top=e.clientY+"px";
+});
+
+/* Particle Background */
+
+const canvas=document.getElementById("bg-canvas");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize",resize);
+
+let particles=Array.from({length:80},()=>({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+sx:Math.random()*0.5-0.25,
+sy:Math.random()*0.5-0.25
+}));
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="#00f2ff";
+
+particles.forEach(p=>{
+
+p.x+=p.sx;
+p.y+=p.sy;
+
+if(p.x<0||p.x>canvas.width)p.sx*=-1;
+if(p.y<0||p.y>canvas.height)p.sy*=-1;
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,1.5,0,Math.PI*2);
+ctx.fill();
+
+});
+
+requestAnimationFrame(draw);
+}
+
+draw();
+
+</script>
+
+<script>
+
+window.watsonAssistantChatOptions = {
+integrationID: "6b260b0f-4f92-4e86-9222-21b1b9b2dd59",
+region: "au-syd",
+serviceInstanceID: "0a4cee7a-5193-4494-b0ed-45cfdc56dbc5",
+onLoad: async (instance) => { await instance.render(); }
+};
+
+setTimeout(function(){
+
+const t=document.createElement('script');
+
+t.src="https://web-chat.global.assistant.watson.appdomain.cloud/versions/latest/WatsonAssistantChatEntry.js";
+
+document.head.appendChild(t);
+
+});
+
+</script>
+<div id="featureModal" class="modal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeModal()">&times;</span>
+
+<h2 id="modalTitle"></h2>
+
+<p id="modalText"></p>
+
+</div>
+
+</div>
+</body>
+</html>
